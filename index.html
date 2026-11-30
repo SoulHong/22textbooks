@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2022 개정 고등 교과서 서가</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --fg: #1f1d1a;
+    --muted: #6b665d;
+    --card: #ffffff;
+    --line: #e2ddd2;
+    --accent: #2f5d50;
+    --overlay: rgba(20, 24, 22, 0.86);
+    --btn: #ffffff;
+    --btn-fg: #1f1d1a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161614;
+      --fg: #ece9e2;
+      --muted: #a39e93;
+      --card: #22211e;
+      --line: #34322d;
+      --accent: #7fc2ad;
+      --overlay: rgba(8, 10, 9, 0.88);
+      --btn: #ece9e2;
+      --btn-fg: #161614;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    line-height: 1.5;
+  }
+  header {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 16px 8px;
+  }
+  h1 { margin: 0 0 4px; font-size: clamp(22px, 4vw, 30px); letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  nav {
+    max-width: 1200px;
+    margin: 16px auto 0;
+    padding: 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--fg);
+    border: 1px solid var(--line);
+    background: var(--card);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+  }
+  nav a:hover { border-color: var(--accent); color: var(--accent); }
+  main { max-width: 1200px; margin: 0 auto; padding: 8px 16px 48px; }
+  section { padding-top: 28px; scroll-margin-top: 12px; }
+  h2 {
+    font-size: 18px;
+    margin: 0 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--line);
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  h2 small { color: var(--muted); font-weight: 400; font-size: 13px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 22px 18px;
+  }
+  @media (max-width: 420px) {
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 18px 12px; }
+  }
+  .book { margin: 0; }
+  .cover {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: 0 2px 6px rgba(0,0,0,.08), 0 10px 24px rgba(0,0,0,.08);
+    transition: transform .15s ease, box-shadow .15s ease;
+    cursor: pointer;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cover:hover, .cover:focus-visible { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(0,0,0,.12), 0 16px 32px rgba(0,0,0,.14); outline: none; }
+  .cover img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #fff;
+  }
+  /* 이미지가 안 뜰 때 대체 표지 */
+  .fallback {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 14px 12px;
+    color: #fff;
+    background: linear-gradient(160deg, var(--c1, #2f5d50), var(--c2, #16302a));
+    text-align: left;
+  }
+  .fallback b { font-size: 18px; line-height: 1.25; word-break: keep-all; }
+  .fallback span { font-size: 12px; opacity: .85; }
+  .cover.noimg img { display: none; }
+  .cover.noimg .fallback { display: flex; }
+  .badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 999px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.25);
+    z-index: 1;
+  }
+  @media (prefers-color-scheme: dark) { .badge { color: #10201b; } }
+  figcaption { margin-top: 8px; font-size: 14px; font-weight: 600; word-break: keep-all; }
+  figcaption small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
+
+  /* 단원 버튼 오버레이: 표지 안에 들어감 */
+  .units {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    gap: 6px;
+    background: var(--overlay);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .15s ease;
+  }
+  .cover.open .units { opacity: 1; visibility: visible; }
+  .cover.open .badge { display: none; }
+  .units .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    min-height: 22px;
+  }
+  .units .close {
+    border: 0;
+    background: rgba(255,255,255,.18);
+    color: #fff;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 15px;
+    line-height: 24px;
+    padding: 0;
+    cursor: pointer;
+  }
+  .units .list {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 1fr;
+    gap: 6px;
+    min-height: 0;
+  }
+  .units a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--btn);
+    color: var(--btn-fg);
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    min-height: 0;
+  }
+  .units a:hover, .units a:focus-visible { background: var(--accent); color: #fff; outline: none; }
+  footer { max-width: 1200px; margin: 0 auto; padding: 0 16px 32px; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>2022 개정 고등 교과서 서가</h1>
+  <p>표지를 누르면 교과서가 열립니다. <b>단원별</b> 표시가 있는 책은 표지를 누르면 단원 버튼이 나타납니다.</p>
+</header>
+<nav id="toc"></nav>
+<main id="shelf"></main>
+<footer>표지 이미지는 각 출판사 사이트에서 불러옵니다. 인터넷 연결이 필요하며, 이미지가 안 뜨면 대체 표지가 표시됩니다.</footer>
+
+<script>
+const V = "https://ibook.vivasam.com/CBS_iBook/";
+const VI = "https://e.vivasam.com/vivasamfiledir/exhibition/textbook/";
+const C = "https://viewer.cmass.kr/html/ebook/25exh/high/";
+const CI = "https://viewer.cmass.kr/html/textbook/assets/images/";
+const SR = "https://godomall-storage.cdn-nhncommerce.com/65e55642e989ad24e23d707c01e9b866/goods/";
+
+const sections = [
+  { id: "social", title: "사회", colors: ["#3c5a8a", "#1d2f4d"], books: [
+    { t: "사회와 문화", p: "비상교육", url: V + "6851/contents/index.html?skin=basic01", img: VI + "DH4241.png" },
+    { t: "법과 사회", p: "비상교육", url: V + "8376/contents/index.html?skin=basic01", img: VI + "(22%EA%B0%9C%EC%A0%95)%EA%B3%A0%EB%93%B1%EB%B2%95%EA%B3%BC%EC%82%AC%ED%9A%8C(%EC%A0%95%ED%95%84%EC%9A%B4)%EA%B5%90%EA%B3%BC%EC%84%9C_%ED%91%9C12.png" },
+    { t: "경제", p: "비상교육", url: V + "8429/contents/index.html?skin=basic01", img: VI + "(22%EA%B0%9C%EC%A0%95)%EA%B3%A0%EB%93%B1-%EA%B2%BD%EC%A0%9C_%ED%91%9C14.png" },
+    { t: "정치", p: "비상교육", url: V + "6728/contents/index.html?skin=basic01", img: VI + "DH426_%EC%88%98%EC%A0%951.png" },
+    { t: "세계사", p: "비상교육", url: V + "6884/contents/index.html?skin=basic01", img: VI + "DH4121.png" },
+    { t: "지리부도", p: "비상교육", url: V + "5400/contents/index.html?skin=basic01", img: VI + "DH4231.png" },
+  ]},
+  { id: "science", title: "과학", colors: ["#2f6b4f", "#16352a"], books: [
+    { t: "과학탐구실험 1", p: "비상교육", url: V + "3788/contents/index.html?skin=basic01", img: VI + "DH5121.png" },
+    { t: "과학탐구실험 2", p: "비상교육", url: V + "3779/contents/index.html?skin=basic01", img: VI + "DH512-21.png" },
+    { t: "과학의 역사와 문화", p: "비상교육", url: V + "6657/contents/index.html?skin=basic01", img: VI + "DH51F1.png" },
+    { t: "융합과학 탐구", p: "비상교육", url: V + "6615/contents/index.html?skin=basic01", img: VI + "DH51H1.png" },
+  ]},
+  { id: "math", title: "수학", colors: ["#8a4b2f", "#4a2414"], books: [
+    { t: "경제 수학", p: "씨마스", url: C + "math_sci/H22_EcoMath/H22_EcoMath_text/H22_EcoMath_text.html", img: CI + "h_15/textbook.png" },
+    { t: "수학과 문화", p: "씨마스", url: C + "math_sci/H22_MathCulture/H22_MathCulture_text/H22_MathCulture_text.html", img: CI + "h_18/textbook.png" },
+  ]},
+  { id: "info", title: "정보·공학", colors: ["#4b3f8a", "#241d4d"], books: [
+    { t: "데이터과학", p: "씨마스", url: C + "info_tech/H22_DataScience/H22_DataScience_text/H22_DataScience_text.html", img: CI + "h_30/textbook.png" },
+    { t: "정보과학", p: "씨마스", url: C + "info_tech/H22_InfoScience/H22_InfoScience_text/H22_InfoScience_text.html", img: CI + "h_31/textbook.png" },
+    { t: "프로그래밍 (파이썬)", p: "씨마스", url: C + "h-professional/H22_ProgramPython/H22_ProgramPython_text/H22_ProgramPython_text.html", img: CI + "h_34/textbook.png" },
+    { t: "로봇과 공학세계", p: "씨마스", url: C + "info_tech/H22_RobotTech/H22_RobotTech_text/H22_RobotTech_text.html", img: CI + "h_32/textbook.png" },
+  ]},
+  { id: "industry", title: "공업", colors: ["#5a5f66", "#2a2d31"], books: [
+    { t: "기계 일반", p: "성림출판 · PDF", url: "https://naver.me/FNt07H9P", img: SR + "237/image/main/237_main_029.png" },
+    { t: "산업 설비", p: "일진사 · PDF", url: "https://drive.google.com/file/d/1qre_HKu5JK_T25VVyaouH1FVMvej456H/view", img: "https://godomall-storage.cdn-nhncommerce.com/0455ef3f2083363b364f945a0a6c3651/goods/1011/image/detail/1725526144798m0_detail.jpg" },
+  ]},
+  { id: "business", title: "상업·경영", colors: ["#7a6a2a", "#3d3412"], books: [
+    { t: "상업 경제", p: "씨마스", url: C + "h-professional/H22_CommercialEco/H22_CommercialEco_text/H22_CommercialEco_text.html", img: CI + "h_38/textbook.png" },
+    { t: "회계 원리", p: "성림출판 · 단원별 PDF", img: SR + "213/image/main/213_main_043.png", units: [
+      "http://naver.me/x2jrJron", "http://naver.me/xnhfdRCe", "http://naver.me/GkR8idGp",
+      "http://naver.me/GTnBfudb", "http://naver.me/5FmALqEq", "http://naver.me/Fmfu80aR" ] },
+    { t: "창업 일반", p: "성림출판 · 단원별 PDF", img: SR + "216/image/main/216_main_024.png", units: [
+      "http://naver.me/F88kxKXT", "http://naver.me/5tJv5PIF", "http://naver.me/Gal3CzLM",
+      "http://naver.me/x9BHoL4P", "http://naver.me/F88kxBFW" ] },
+    { t: "기업 자원 통합 관리", p: "성림출판 · 단원별 PDF", img: SR + "236/image/main/236_main_039.png", units: [
+      "http://naver.me/FLyYo7Gb", "http://naver.me/x8tvdPtt", "http://naver.me/FHlaFUJc",
+      "http://naver.me/5ISjm06s", "http://naver.me/xbAmQii0" ] },
+  ]},
+  { id: "human", title: "인간·생활", colors: ["#8a3a5a", "#4a1a2e"], books: [
+    { t: "인간 발달", p: "성림출판 · PDF", url: "https://naver.me/GVVzESfA", img: SR + "220/image/main/220_main_029.png" },
+  ]},
+];
+
+const toc = document.getElementById("toc");
+const shelf = document.getElementById("shelf");
+
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v;
+    else if (k === "text") n.textContent = v;
+    else n.setAttribute(k, v);
+  }
+  for (const k of kids) if (k) n.append(k);
+  return n;
+}
+
+function coverInner(book, colors) {
+  const img = el("img", { src: book.img, alt: book.t + " 표지", loading: "lazy", referrerpolicy: "no-referrer" });
+  const fb = el("div", { class: "fallback" }, el("b", { text: book.t }), el("span", { text: book.p }));
+  fb.style.setProperty("--c1", colors[0]);
+  fb.style.setProperty("--c2", colors[1]);
+  return [img, fb];
+}
+
+function closeAll(except) {
+  document.querySelectorAll(".cover.open").forEach(c => {
+    if (c !== except) { c.classList.remove("open"); c.setAttribute("aria-expanded", "false"); }
+  });
+}
+
+for (const sec of sections) {
+  toc.append(el("a", { href: "#" + sec.id, text: sec.title }));
+  const grid = el("div", { class: "grid" });
+  const s = el("section", { id: sec.id },
+    el("h2", {}, document.createTextNode(sec.title), el("small", { text: sec.books.length + "권" })),
+    grid);
+
+  for (const b of sec.books) {
+    let cover;
+    if (b.units) {
+      cover = el("div", { class: "cover", role: "button", tabindex: "0", "aria-expanded": "false", "aria-label": b.t + " 단원 선택" });
+      const [img, fb] = coverInner(b, sec.colors);
+      const list = el("div", { class: "list" });
+      b.units.forEach((u, i) => list.append(el("a", { href: u, target: "_blank", rel: "noopener", text: (i + 1) + "단원" })));
+      const closeBtn = el("button", { class: "close", type: "button", "aria-label": "닫기", text: "×" });
+      const units = el("div", { class: "units" }, el("div", { class: "head" }, el("span", { text: b.t }), closeBtn), list);
+      cover.append(img, fb, el("span", { class: "badge", text: "단원별" }), units);
+
+      const toggle = () => {
+        const open = !cover.classList.contains("open");
+        closeAll(cover);
+        cover.classList.toggle("open", open);
+        cover.setAttribute("aria-expanded", String(open));
+      };
+      cover.addEventListener("click", e => {
+        if (e.target.closest(".units a")) return;          // 단원 링크는 그대로 이동
+        if (e.target === closeBtn) { e.stopPropagation(); cover.classList.remove("open"); cover.setAttribute("aria-expanded", "false"); return; }
+        if (cover.classList.contains("open") && e.target.closest(".units")) return;
+        toggle();
+      });
+      cover.addEventListener("keydown", e => {
+        if ((e.key === "Enter" || e.key === " ") && e.target === cover) { e.preventDefault(); toggle(); }
+        if (e.key === "Escape") { cover.classList.remove("open"); cover.setAttribute("aria-expanded", "false"); cover.focus(); }
+      });
+    } else {
+      cover = el("a", { class: "cover", href: b.url, target: "_blank", rel: "noopener", "aria-label": b.t + " 열기" });
+      cover.append(...coverInner(b, sec.colors));
+    }
+    const imgEl = cover.querySelector("img");
+    imgEl.addEventListener("error", () => cover.classList.add("noimg"));
+
+    grid.append(el("figure", { class: "book" }, cover,
+      el("figcaption", {}, document.createTextNode(b.t), el("small", { text: b.p }))));
+  }
+  shelf.append(s);
+}
+
+// 바깥을 누르면 열린 단원 패널 닫기
+document.addEventListener("click", e => { if (!e.target.closest(".cover")) closeAll(); });
+</script>
+</body>
+</html>
