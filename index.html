@@ -221,49 +221,82 @@ const C = "https://viewer.cmass.kr/html/ebook/25exh/high/";
 const CI = "https://viewer.cmass.kr/html/textbook/assets/images/";
 const SR = "https://godomall-storage.cdn-nhncommerce.com/65e55642e989ad24e23d707c01e9b866/goods/";
 
+const IJ = "https://godomall-storage.cdn-nhncommerce.com/0455ef3f2083363b364f945a0a6c3651/goods/";
+const vb = n => V + n + "/contents/index.html?skin=basic01";
+const nv = (...ids) => ids.map(i => "http://naver.me/" + i);
+
 const sections = [
   { id: "social", title: "사회", colors: ["#3c5a8a", "#1d2f4d"], books: [
-    { t: "사회와 문화", p: "비상교육", url: V + "6851/contents/index.html?skin=basic01", img: VI + "DH4241.png" },
-    { t: "법과 사회", p: "비상교육", url: V + "8376/contents/index.html?skin=basic01", img: VI + "(22%EA%B0%9C%EC%A0%95)%EA%B3%A0%EB%93%B1%EB%B2%95%EA%B3%BC%EC%82%AC%ED%9A%8C(%EC%A0%95%ED%95%84%EC%9A%B4)%EA%B5%90%EA%B3%BC%EC%84%9C_%ED%91%9C12.png" },
-    { t: "경제", p: "비상교육", url: V + "8429/contents/index.html?skin=basic01", img: VI + "(22%EA%B0%9C%EC%A0%95)%EA%B3%A0%EB%93%B1-%EA%B2%BD%EC%A0%9C_%ED%91%9C14.png" },
-    { t: "정치", p: "비상교육", url: V + "6728/contents/index.html?skin=basic01", img: VI + "DH426_%EC%88%98%EC%A0%951.png" },
-    { t: "세계사", p: "비상교육", url: V + "6884/contents/index.html?skin=basic01", img: VI + "DH4121.png" },
-    { t: "지리부도", p: "비상교육", url: V + "5400/contents/index.html?skin=basic01", img: VI + "DH4231.png" },
+    { t: "사회와 문화", p: "비상교육", url: vb(6851), img: VI + "DH4241.png" },
+    { t: "법과 사회", p: "비상교육", url: vb(8376), img: VI + "(22%EA%B0%9C%EC%A0%95)%EA%B3%A0%EB%93%B1%EB%B2%95%EA%B3%BC%EC%82%AC%ED%9A%8C(%EC%A0%95%ED%95%84%EC%9A%B4)%EA%B5%90%EA%B3%BC%EC%84%9C_%ED%91%9C12.png" },
+    { t: "경제", p: "비상교육", url: vb(8429), img: VI + "(22%EA%B0%9C%EC%A0%95)%EA%B3%A0%EB%93%B1-%EA%B2%BD%EC%A0%9C_%ED%91%9C14.png" },
+    { t: "정치", p: "비상교육", url: vb(6728), img: VI + "DH426_%EC%88%98%EC%A0%951.png" },
+    { t: "사회문제 탐구", p: "비상교육", url: vb(984), img: VI + "DH4281.png" },
+    { t: "세계사", p: "비상교육", url: vb(6884), img: VI + "DH4121.png" },
+    { t: "역사 부도", p: "비상교육", url: vb(5947), img: VI + "DH4131.png" },
+    { t: "지리부도", p: "비상교육", url: vb(5400), img: VI + "DH4231.png" },
   ]},
   { id: "science", title: "과학", colors: ["#2f6b4f", "#16352a"], books: [
-    { t: "과학탐구실험 1", p: "비상교육", url: V + "3788/contents/index.html?skin=basic01", img: VI + "DH5121.png" },
-    { t: "과학탐구실험 2", p: "비상교육", url: V + "3779/contents/index.html?skin=basic01", img: VI + "DH512-21.png" },
-    { t: "과학의 역사와 문화", p: "비상교육", url: V + "6657/contents/index.html?skin=basic01", img: VI + "DH51F1.png" },
-    { t: "융합과학 탐구", p: "비상교육", url: V + "6615/contents/index.html?skin=basic01", img: VI + "DH51H1.png" },
+    { t: "과학탐구실험 1", p: "비상교육", url: vb(3788), img: VI + "DH5121.png" },
+    { t: "과학탐구실험 2", p: "비상교육", url: vb(3779), img: VI + "DH512-21.png" },
+    { t: "과학의 역사와 문화", p: "비상교육", url: vb(6657), img: VI + "DH51F1.png" },
+    { t: "융합과학 탐구", p: "비상교육", url: vb(6615), img: VI + "DH51H1.png" },
   ]},
   { id: "math", title: "수학", colors: ["#8a4b2f", "#4a2414"], books: [
+    { t: "확률과 통계", p: "비상교육", url: vb(6881), img: VI + "DH3151.png" },
+    { t: "기하", p: "비상교육", url: vb(8487), img: VI + "(22%EA%B0%9C%EC%A0%95)%EA%B3%A0%EB%93%B1%EC%88%98%ED%95%99-%EA%B8%B0%ED%95%98_(%ED%91%9C1)1.png" },
+    { t: "인공지능 수학", p: "비상교육", url: vb(8489), img: VI + "(22%EA%B0%9C%EC%A0%95)%EA%B3%A0%EB%93%B1%EC%88%98%ED%95%99-%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%EC%88%98%ED%95%99_%ED%91%9C11.png" },
     { t: "경제 수학", p: "씨마스", url: C + "math_sci/H22_EcoMath/H22_EcoMath_text/H22_EcoMath_text.html", img: CI + "h_15/textbook.png" },
     { t: "수학과 문화", p: "씨마스", url: C + "math_sci/H22_MathCulture/H22_MathCulture_text/H22_MathCulture_text.html", img: CI + "h_18/textbook.png" },
+    { t: "통계와 사회", p: "씨마스", url: C + "liberalarts/H22_StatisticsNSoc/H22_StatisticsNSoc_text/H22_StatisticsNSoc_text.html", img: CI + "h_17/textbook.png" },
   ]},
   { id: "info", title: "정보·공학", colors: ["#4b3f8a", "#241d4d"], books: [
+    { t: "인공지능 기초", p: "비상교육", url: vb(5066), img: VI + "DH6211.png" },
     { t: "데이터과학", p: "씨마스", url: C + "info_tech/H22_DataScience/H22_DataScience_text/H22_DataScience_text.html", img: CI + "h_30/textbook.png" },
     { t: "정보과학", p: "씨마스", url: C + "info_tech/H22_InfoScience/H22_InfoScience_text/H22_InfoScience_text.html", img: CI + "h_31/textbook.png" },
     { t: "프로그래밍 (파이썬)", p: "씨마스", url: C + "h-professional/H22_ProgramPython/H22_ProgramPython_text/H22_ProgramPython_text.html", img: CI + "h_34/textbook.png" },
     { t: "로봇과 공학세계", p: "씨마스", url: C + "info_tech/H22_RobotTech/H22_RobotTech_text/H22_RobotTech_text.html", img: CI + "h_32/textbook.png" },
+    { t: "정보 처리와 관리", p: "씨마스", url: C + "h-professional/H22_InfoPM/H22_InfoPM_text/H22_InfoPM_text.html", img: CI + "h_41/textbook.png" },
+    { t: "컴퓨터 시스템 일반", p: "성림출판 · 단원별 PDF", img: SR + "215/image/main/215_main_075.png",
+      units: nv("GdypDGMs", "GctpzXEx", "5UEuRxuG", "xFLDiA3s") },
   ]},
   { id: "industry", title: "공업", colors: ["#5a5f66", "#2a2d31"], books: [
     { t: "기계 일반", p: "성림출판 · PDF", url: "https://naver.me/FNt07H9P", img: SR + "237/image/main/237_main_029.png" },
-    { t: "산업 설비", p: "일진사 · PDF", url: "https://drive.google.com/file/d/1qre_HKu5JK_T25VVyaouH1FVMvej456H/view", img: "https://godomall-storage.cdn-nhncommerce.com/0455ef3f2083363b364f945a0a6c3651/goods/1011/image/detail/1725526144798m0_detail.jpg" },
+    { t: "기계 제도", p: "일진사 · PDF", url: "https://drive.google.com/file/d/1lGGpPtVvYQZMpzRiE6MFy_GYx_P9H37a/view", img: IJ + "1013/image/add1/1725526235685l0_add1.jpg" },
+    { t: "재료 일반", p: "일진사 · PDF", url: "https://drive.google.com/file/d/1s5TE0kV1wuXHdit4MD_n4da38VHAc1Ff/view", img: IJ + "1009/image/add1/1725525999626l0_add1.jpg" },
+    { t: "산업 설비", p: "일진사 · PDF", url: "https://drive.google.com/file/d/1qre_HKu5JK_T25VVyaouH1FVMvej456H/view", img: IJ + "1011/image/detail/1725526144798m0_detail.jpg" },
+    { t: "전기 회로", p: "씨마스", url: C + "h-professional/H22_ElectricCircuit/H22_ElectricCircuit_text/H22_ElectricCircuit_text.html", img: CI + "h_42/textbook.png" },
+    { t: "디지털 논리 회로", p: "씨마스", url: C + "h-professional/H22_DLCircuit/H22_DLCircuit_text/H22_DLCircuit_text.html", img: CI + "h_40/textbook.png" },
   ]},
   { id: "business", title: "상업·경영", colors: ["#7a6a2a", "#3d3412"], books: [
     { t: "상업 경제", p: "씨마스", url: C + "h-professional/H22_CommercialEco/H22_CommercialEco_text/H22_CommercialEco_text.html", img: CI + "h_38/textbook.png" },
-    { t: "회계 원리", p: "성림출판 · 단원별 PDF", img: SR + "213/image/main/213_main_043.png", units: [
-      "http://naver.me/x2jrJron", "http://naver.me/xnhfdRCe", "http://naver.me/GkR8idGp",
-      "http://naver.me/GTnBfudb", "http://naver.me/5FmALqEq", "http://naver.me/Fmfu80aR" ] },
-    { t: "창업 일반", p: "성림출판 · 단원별 PDF", img: SR + "216/image/main/216_main_024.png", units: [
-      "http://naver.me/F88kxKXT", "http://naver.me/5tJv5PIF", "http://naver.me/Gal3CzLM",
-      "http://naver.me/x9BHoL4P", "http://naver.me/F88kxBFW" ] },
-    { t: "기업 자원 통합 관리", p: "성림출판 · 단원별 PDF", img: SR + "236/image/main/236_main_039.png", units: [
-      "http://naver.me/FLyYo7Gb", "http://naver.me/x8tvdPtt", "http://naver.me/FHlaFUJc",
-      "http://naver.me/5ISjm06s", "http://naver.me/xbAmQii0" ] },
+    { t: "사무 관리", p: "씨마스", url: C + "h-professional/H22_OfficeManagement/H22_OfficeManagement_text/H22_OfficeManagement_text.html", img: CI + "h_39/textbook.png" },
+    { t: "회계 원리", p: "성림출판 · 단원별 PDF", img: SR + "213/image/main/213_main_043.png",
+      units: nv("x2jrJron", "xnhfdRCe", "GkR8idGp", "GTnBfudb", "5FmALqEq", "Fmfu80aR") },
+    { t: "회계 정보 처리 시스템", p: "성림출판 · PDF", url: "http://naver.me/57VADJpS", img: SR + "212/image/main/212_main_042.png" },
+    { t: "세무 일반", p: "성림출판 · PDF", url: "https://naver.me/5RA9h6XD", img: SR + "225/image/main/225_main_057.png" },
+    { t: "창업 일반", p: "성림출판 · 단원별 PDF", img: SR + "216/image/main/216_main_024.png",
+      units: nv("F88kxKXT", "5tJv5PIF", "Gal3CzLM", "x9BHoL4P", "F88kxBFW") },
+    { t: "기업 자원 통합 관리", p: "성림출판 · 단원별 PDF", img: SR + "236/image/main/236_main_039.png",
+      units: nv("FLyYo7Gb", "x8tvdPtt", "FHlaFUJc", "5ISjm06s", "xbAmQii0") },
+    { t: "비즈니스 커뮤니케이션", p: "성림출판 · 단원별 PDF", img: SR + "231/image/main/231_main_040.png",
+      units: nv("5mIj4jX7", "x0UBpBi9", "FO96b6Qy", "5ned6dj9", "G65gNgmo", "xNLIvIIs", "xs3RFRzW") },
+    { t: "지식 재산 일반", p: "성림출판 · 단원별 PDF", img: SR + "217/image/main/217_main_038.png",
+      units: nv("FoE3dA6P", "5Vm7IuHl", "5N1tmFqz") },
+  ]},
+  { id: "agri", title: "농업", colors: ["#4f7a2a", "#263d12"], books: [
+    { t: "농업 이해", p: "성림출판 · PDF", url: "http://naver.me/5CWtxWoN", img: SR + "233/image/main/233_main_048.png" },
+    { t: "농업 기초 기술", p: "성림출판 · 단원별 PDF", img: SR + "234/image/main/234_main_015.png",
+      units: nv("GrmTwuqY", "x0UdmQkK", "xDJyAepB", "GpCkabO7", "FN7Oi623", "F0zypSdE") },
   ]},
   { id: "human", title: "인간·생활", colors: ["#8a3a5a", "#4a1a2e"], books: [
     { t: "인간 발달", p: "성림출판 · PDF", url: "https://naver.me/GVVzESfA", img: SR + "220/image/main/220_main_029.png" },
+    { t: "생활 서비스 산업의 이해", p: "성림출판 · 단원별 PDF", img: SR + "227/image/main/227_main_043.png",
+      units: nv("5GpC4Du9", "FK5tapSb", "FIfBrpyO", "5qDVtgJ9") },
+  ]},
+  { id: "arts", title: "체육·예술", colors: ["#2a6f7a", "#12363d"], books: [
+    { t: "운동과 건강", p: "비상교육", url: vb(4548), img: VI + "DH8121.png" },
+    { t: "음악 감상과 비평", p: "교학사", url: "https://webview.klassmon.com/viewer/preview/customLayout.jsp?contentId=/pdf/textbook/H_MUA_T.pdf&col=column1&cover=true", img: "covers/kyohak_music_appreciation.png" },
   ]},
 ];
 
